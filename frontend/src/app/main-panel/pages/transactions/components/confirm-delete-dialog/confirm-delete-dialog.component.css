@@ -1,0 +1,57 @@
+:host {
+    display: block;
+    color: var(--text);
+}
+
+.confirm-title {
+    margin: 0;
+    color: var(--white-soft);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+}
+
+.confirm-content {
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.confirm-content strong {
+    color: var(--white-soft);
+    font-weight: 600;
+}
+
+.cancel-btn {
+    color: var(--muted-accent-2) !important;
+    font-weight: 600;
+}
+
+.delete-btn,
+.cancel-btn {
+    border-radius: 999px !important;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.delete-btn {
+    background: var(--danger) !important;
+    color: var(--white) !important;
+}
+
+:host-context(:root.light) .confirm-title,
+:host-context(.light) .confirm-title {
+    color: #0f172a;
+}
+
+:host-context(:root.light) .confirm-content,
+:host-context(.light) .confirm-content {
+    color: #425b76;
+}
+
+:host-context(:root.light) .confirm-content strong,
+:host-context(.light) .confirm-content strong {
+    color: #0f172a;
+}

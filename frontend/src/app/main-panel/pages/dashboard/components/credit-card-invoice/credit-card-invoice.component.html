@@ -1,0 +1,18 @@
+<div id="invoice-card">
+    <h3>{{ 'INVOICE.TITLE' | translate }}</h3>
+    <p>{{ 'INVOICE.DUE_DATE' | translate:{ date: '20/03/2026' } }}</p>
+    <h4>{{ 'INVOICE.LAST_PURCHASES' | translate }}</h4>
+    <ul>
+        @for (item of [1, 2, 3]; track item) {
+            <li>
+                <div class="purchase-item">
+                    <div class="purchase-description">{{ 'INVOICE.PURCHASE_ITEM' | translate:{ item: item } }}</div>
+                    <div class="purchase-amount">R$ 50,00</div>
+                </div>
+            </li>
+        } @empty {
+            {{ 'INVOICE.NO_RECENT_PURCHASES' | translate }}
+        }
+    </ul>
+    <button mat-raised-button color="primary">{{ 'INVOICE.PAY_BILL' | translate }}</button>
+</div>

@@ -1,0 +1,9 @@
+.transactions-page {
+	width: 100%;
+}
+
+@media (max-width: 900px) {
+	.transactions-page {
+		width: 100%;
+	}
+}

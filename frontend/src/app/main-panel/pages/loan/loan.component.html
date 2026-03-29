@@ -1,0 +1,72 @@
+<section class="loan-root">
+  <header>
+    <h2>{{ 'LOAN.TITLE' | translate }}</h2>
+    <p class="muted">{{ 'LOAN.SUBTITLE' | translate }}</p>
+  </header>
+
+  <article class="loan-hero">
+    <div class="muted-light">{{ 'LOAN.AVAILABLE_LIMIT' | translate }}</div>
+    <div class="hero-value">{{ loanLimit() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</div>
+    <small class="muted-light">{{ 'LOAN.DEFAULT_RATE' | translate }}</small>
+  </article>
+
+  <button #botaoSimular class="open-simulator-btn" type="button">
+    {{ 'LOAN.OPEN_SIMULATOR' | translate }}
+  </button>
+
+  @defer (on interaction(botaoSimular)) {
+    <app-loan-simulator></app-loan-simulator>
+  } @placeholder {
+    <p class="simulator-placeholder">{{ 'LOAN.SIMULATOR_PLACEHOLDER' | translate }}</p>
+  }
+
+  <form class="card loan-form" [formGroup]="form">
+    <div>
+      <label class="form-label">{{ 'LOAN.FIELD_AMOUNT' | translate }}</label>
+      <input type="number" formControlName="amount" [placeholder]="'LOAN.FIELD_AMOUNT_PLACEHOLDER' | translate" />
+    </div>
+
+    <div>
+      <label class="form-label">{{ 'LOAN.FIELD_INSTALLMENTS' | translate }}</label>
+      <select formControlName="installments">
+        <option [ngValue]="null" disabled>{{ 'LOAN.SELECT_INSTALLMENTS' | translate }}</option>
+        @for (option of installmentOptions; track option) {
+          <option [ngValue]="option">{{ option }}x</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="form-label">{{ 'LOAN.FIELD_RATE' | translate }}</label>
+      <input type="number" formControlName="monthlyRate" />
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" type="button" (click)="calculate()">{{ 'LOAN.CALCULATE' | translate }}</button>
+      <button class="btn-primary" type="button" (click)="apply()" [disabled]="loading || form.invalid">
+        {{ loading ? ('LOAN.SUBMITTING' | translate) : ('LOAN.APPLY' | translate) }}
+      </button>
+    </div>
+  </form>
+
+  @if (calculation; as result) {
+    <article class="card result-card">
+      <div><strong>{{ 'LOAN.RESULT_INSTALLMENT' | translate }}:</strong> {{ result.monthly | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</div>
+      <div><strong>{{ 'LOAN.RESULT_TOTAL' | translate }}:</strong> {{ result.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</div>
+    </article>
+  }
+
+  <article class="info-card">
+    <h4>{{ 'LOAN.INFO_TITLE' | translate }}</h4>
+    <ul>
+      <li>{{ 'LOAN.INFO_1' | translate }}</li>
+      <li>{{ 'LOAN.INFO_2' | translate }}</li>
+      <li>{{ 'LOAN.INFO_3' | translate }}</li>
+      <li>{{ 'LOAN.INFO_4' | translate }}</li>
+    </ul>
+  </article>
+
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+</section>

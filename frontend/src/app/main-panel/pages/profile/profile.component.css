@@ -1,0 +1,76 @@
+.profile-page {
+	max-width: 980px;
+	margin: 20px auto;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.profile-header h2 {
+	margin: 0 0 4px;
+	font-size: 1.9rem;
+	color: var(--white-soft);
+}
+
+.profile-header p {
+	margin: 0;
+}
+
+.profile-nav {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	padding: 6px;
+}
+
+.profile-tab {
+	text-decoration: none;
+	color: var(--text-soft);
+	padding: 9px 14px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.profile-tab:hover {
+	color: var(--white);
+	background: var(--hover-bg-05);
+}
+
+.profile-tab.active {
+	color: var(--white);
+	background: var(--primary-18);
+	border-color: var(--primary-45);
+}
+
+:host-context(.light) .profile-header h2 {
+	color: var(--text);
+}
+
+:host-context(.light) .profile-tab {
+	color: var(--text-muted);
+	border-color: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+:host-context(.light) .profile-tab:hover {
+	color: var(--text);
+	background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+:host-context(.light) .profile-tab.active {
+	color: var(--text);
+	background: color-mix(in srgb, var(--primary) 16%, transparent);
+	border-color: color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.profile-content {
+	min-width: 0;
+}
+
+@media (max-width: 900px) {
+	.profile-page {
+		margin: 16px;
+	}
+}

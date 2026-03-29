@@ -1,0 +1,85 @@
+.loan-simulator-root {
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	border: 1px solid var(--secondary-border-24);
+}
+
+.sim-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.sim-header h3 {
+	margin: 0 0 4px;
+	color: var(--white-soft);
+}
+
+.sim-header p {
+	margin: 0;
+	max-width: 56ch;
+}
+
+.sim-badge {
+	border-radius: 999px;
+	padding: 5px 10px;
+	border: 1px solid var(--primary-45);
+	background: var(--primary-18);
+	color: var(--muted-accent-1);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.sim-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.metric-card {
+	border: 1px solid var(--border);
+	background: var(--surface-75);
+	border-radius: 10px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.metric-label {
+	font-size: 0.78rem;
+	color: var(--text-muted);
+}
+
+.metric-value {
+	font-size: 1.45rem;
+	color: var(--white-soft);
+}
+
+.metric-hint {
+	color: var(--muted-7f);
+	font-size: 0.75rem;
+}
+
+.sim-steps h4 {
+	margin: 0 0 8px;
+	color: var(--white-soft);
+}
+
+.sim-steps ol {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--text-muted);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+@media (max-width: 900px) {
+	.sim-metrics {
+		grid-template-columns: 1fr;
+	}
+}

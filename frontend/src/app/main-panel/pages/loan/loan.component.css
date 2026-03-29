@@ -1,0 +1,187 @@
+.loan-root {
+	max-width: 960px;
+	margin: 20px auto;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.loan-root h2 {
+	margin-bottom: 4px;
+}
+
+.open-simulator-btn {
+	border: 1px solid var(--primary-45);
+	background: linear-gradient(90deg, rgba(91, 116, 255, 0.22), rgba(73, 95, 215, 0.2));
+	color: var(--white-soft);
+	border-radius: 10px;
+	padding: 11px 14px;
+	font-weight: 600;
+	width: fit-content;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.open-simulator-btn:hover {
+	transform: translateY(-1px);
+	border-color: var(--primary);
+	box-shadow: 0 8px 18px rgba(41, 66, 180, 0.24);
+}
+
+.open-simulator-btn:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.simulator-placeholder {
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px dashed var(--border);
+	border-radius: 10px;
+	color: var(--text-muted);
+	background: var(--surface-75);
+}
+
+.loan-hero {
+	background: linear-gradient(90deg, var(--loan-grad-start), var(--loan-grad-end));
+	border-radius: 12px;
+	padding: 18px;
+	color: var(--white);
+	min-width: 0;
+}
+
+.muted-light {
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-value {
+	font-size: 2rem;
+	font-weight: 700;
+	margin: 8px 0;
+}
+
+.loan-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 20px;
+}
+
+.loan-form > div {
+	min-width: 0;
+}
+
+.loan-form input,
+.loan-form select {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	display: block;
+	box-sizing: border-box;
+}
+
+.form-label {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--text);
+	font-weight: 600;
+}
+
+.actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.actions > button {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.btn-secondary,
+.btn-primary {
+	border-radius: 10px;
+	padding: 12px 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary {
+	border: 1px solid var(--border);
+	background: var(--surface-2);
+	color: var(--text);
+}
+
+.btn-secondary:hover {
+	border-color: var(--primary-45);
+	background: var(--primary-18);
+	color: var(--white-soft);
+}
+
+.btn-primary {
+	border: 0;
+	background: linear-gradient(90deg, var(--btn-primary-bg), var(--loan-grad-start));
+	color: var(--white);
+}
+
+.btn-primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 10px 20px rgba(21, 156, 120, 0.28);
+}
+
+.btn-secondary:focus-visible,
+.btn-primary:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+	opacity: .55;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.result-card {
+	display: flex;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.info-card {
+	background: var(--surface-75);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 16px 18px;
+}
+
+.info-card h4 {
+	margin-bottom: 10px;
+}
+
+.info-card ul {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--text-muted);
+}
+
+.info-card li {
+	margin: 5px 0;
+}
+
+.error {
+	color: var(--danger);
+}
+
+@media (max-width: 900px) {
+	.actions {
+		grid-template-columns: 1fr;
+	}
+
+	.result-card {
+		flex-direction: column;
+	}
+}

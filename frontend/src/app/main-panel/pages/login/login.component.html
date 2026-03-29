@@ -1,0 +1,165 @@
+<section class="login-page">
+    <div class="login-background-glow login-background-glow-left"></div>
+    <div class="login-background-glow login-background-glow-right"></div>
+
+    <!-- Theme and Language Controls -->
+    <div class="login-controls">
+        <button
+            mat-icon-button
+            class="control-btn theme-toggle"
+            [attr.title]="'HEADER.TOGGLE_THEME' | translate"
+            [attr.aria-label]="'HEADER.TOGGLE_THEME' | translate"
+            (click)="toggleTheme()">
+            <mat-icon>{{ themeLanguageService.isLight() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <button
+            mat-button
+            class="lang-trigger"
+            [matMenuTriggerFor]="languageMenu"
+            [attr.title]="'HEADER.LANGUAGE' | translate"
+            [attr.aria-label]="'HEADER.LANGUAGE' | translate">
+            <span class="lang-selected-content">
+                <img class="lang-flag" [src]="getLanguageFlagSrc()" alt="Language" />
+                <span class="lang-code">{{ getLanguageCode() }}</span>
+            </span>
+            <mat-icon class="lang-chevron">arrow_drop_down</mat-icon>
+        </button>
+
+        <mat-menu #languageMenu="matMenu" xPosition="before" panelClass="language-menu-panel">
+            <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('pt-br')">
+                <span class="lang-option-content">
+                    <img class="lang-option-flag" [src]="getLanguageFlagSrc('pt-br')" alt="Português do Brasil" />
+                    <span class="lang-option-code">PT-BR</span>
+                </span>
+            </button>
+            <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('pt-pt')">
+                <span class="lang-option-content">
+                    <img class="lang-option-flag" [src]="getLanguageFlagSrc('pt-pt')" alt="Português de Portugal" />
+                    <span class="lang-option-code">PT-PT</span>
+                </span>
+            </button>
+            <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('en-us')">
+                <span class="lang-option-content">
+                    <img class="lang-option-flag" [src]="getLanguageFlagSrc('en-us')" alt="English US" />
+                    <span class="lang-option-code">EN-US</span>
+                </span>
+            </button>
+        </mat-menu>
+    </div>
+
+    <article class="login-card">
+        <aside class="login-showcase">
+            <span class="brand-chip">
+                <img class="brand-logo" src="/favicon.svg" alt="TBanco" />
+                <span>{{ 'LOGIN.BRAND' | translate }}</span>
+            </span>
+            <h1>{{ showcaseTitleKey | translate }}</h1>
+            <p>{{ showcaseSubtitleKey | translate }}</p>
+            <div class="showcase-footer">
+                <span>{{ 'LOGIN.SECURE_ENV' | translate }}</span>
+                <span class="status-dot"></span>
+            </div>
+        </aside>
+
+        <div class="login-form-wrap">
+            <header>
+                <div class="auth-mode-switch" role="tablist" aria-label="Authentication mode">
+                    <button
+                        type="button"
+                        class="auth-mode-btn"
+                        [class.active]="authMode === 'signin'"
+                        (click)="setAuthMode('signin')">
+                        {{ 'LOGIN.MODE_SIGNIN' | translate }}
+                    </button>
+                    <button
+                        type="button"
+                        class="auth-mode-btn"
+                        [class.active]="authMode === 'signup'"
+                        (click)="setAuthMode('signup')">
+                        {{ 'LOGIN.MODE_SIGNUP' | translate }}
+                    </button>
+                </div>
+
+                <h2>{{ authMode === 'signin' ? ('LOGIN.TITLE' | translate) : ('LOGIN.TITLE_SIGNUP' | translate) }}</h2>
+                <p class="muted">{{ authMode === 'signin' ? ('LOGIN.SUBTITLE' | translate) : ('LOGIN.SUBTITLE_SIGNUP' | translate) }}</p>
+
+                @if (authMode === 'signin') {
+                <p class="demo-hint">
+                    {{ 'LOGIN.DEMO_HINT' | translate:{ email: 'admin@banco.com', password: '123456' } }}
+                </p>
+                }
+            </header>
+
+            <form class="login-form" (ngSubmit)="onSubmit()">
+                @if (authMode === 'signup') {
+                <div class="field-group">
+                    <label for="fullName">{{ 'LOGIN.NAME_LABEL' | translate }}</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        [(ngModel)]="fullName"
+                        name="fullName"
+                        [placeholder]="'LOGIN.NAME_PLACEHOLDER' | translate"
+                        autocomplete="name"
+                        required
+                    />
+                </div>
+                }
+
+                <div class="field-group">
+                    <label for="email">{{ 'LOGIN.EMAIL_LABEL' | translate }}</label>
+                    <input
+                        type="email"
+                        id="email"
+                        [(ngModel)]="email"
+                        name="email"
+                        [placeholder]="'LOGIN.EMAIL_PLACEHOLDER' | translate"
+                        autocomplete="email"
+                        required
+                    />
+                </div>
+
+                <div class="field-group">
+                    <label for="password">{{ 'LOGIN.PASSWORD_LABEL' | translate }}</label>
+                    <input
+                        type="password"
+                        id="password"
+                        [(ngModel)]="password"
+                        name="password"
+                        [placeholder]="'LOGIN.PASSWORD_PLACEHOLDER' | translate"
+                        [autocomplete]="authMode === 'signin' ? 'current-password' : 'new-password'"
+                        required
+                    />
+                </div>
+
+                @if (authMode === 'signup') {
+                <div class="field-group">
+                    <label for="confirmPassword">{{ 'LOGIN.CONFIRM_PASSWORD_LABEL' | translate }}</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        [(ngModel)]="confirmPassword"
+                        name="confirmPassword"
+                        [placeholder]="'LOGIN.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
+                        autocomplete="new-password"
+                        required
+                    />
+                </div>
+                }
+
+                <button type="submit" class="login-btn">
+                    {{ authMode === 'signin' ? ('LOGIN.SUBMIT' | translate) : ('LOGIN.SUBMIT_SIGNUP' | translate) }}
+                </button>
+
+                @if (successMessage) {
+                    <p class="login-success">{{ successMessage }}</p>
+                }
+
+                @if (errorMessage) {
+                    <p class="login-error">{{ errorMessage }}</p>
+                }
+            </form>
+        </div>
+    </article>
+</section>

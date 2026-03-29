@@ -1,0 +1,64 @@
+<header class="header">
+  <div class="header-left">
+    <div class="user-greeting">{{ 'HEADER.GREETING' | translate:{ name: accountName() } }} 👋</div>
+    <small class="header-subtitle">{{ 'HEADER.SUBTITLE' | translate }}</small>
+  </div>
+
+  <div class="user-actions">
+    <button
+      mat-button
+      class="lang-trigger"
+      [matMenuTriggerFor]="languageMenu"
+      [attr.title]="'HEADER.LANGUAGE' | translate"
+      [attr.aria-label]="'HEADER.LANGUAGE' | translate"
+    >
+      <span class="lang-selected-content">
+        <img class="lang-flag" [src]="getLanguageFlagSrc()" alt="Idioma selecionado" />
+        <span class="lang-code">{{ getLanguageCode() }}</span>
+      </span>
+      <mat-icon class="lang-chevron">arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #languageMenu="matMenu" xPosition="before" panelClass="language-menu-panel">
+      <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('pt-br')">
+        <span class="lang-option-content">
+          <img class="lang-option-flag" [src]="getLanguageFlagSrc('pt-br')" alt="Portugues do Brasil" />
+          <span class="lang-option-code">PT-BR</span>
+        </span>
+      </button>
+      <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('pt-pt')">
+        <span class="lang-option-content">
+          <img class="lang-option-flag" [src]="getLanguageFlagSrc('pt-pt')" alt="Portugues de Portugal" />
+          <span class="lang-option-code">PT-PT</span>
+        </span>
+      </button>
+      <button mat-menu-item class="lang-menu-item" (click)="changeLanguage('en-us')">
+        <span class="lang-option-content">
+          <img class="lang-option-flag" [src]="getLanguageFlagSrc('en-us')" alt="English US" />
+          <span class="lang-option-code">EN-US</span>
+        </span>
+      </button>
+    </mat-menu>
+    <!-- <button mat-icon-button class="icon-btn" title="Notificações" aria-label="Notificações">
+      <mat-icon fontIcon="notifications_none"></mat-icon>
+    </button> -->
+    <button
+      mat-icon-button
+      class="icon-btn"
+      [attr.title]="'HEADER.TOGGLE_THEME' | translate"
+      [attr.aria-label]="'HEADER.TOGGLE_THEME' | translate"
+      (click)="toggleTheme()">
+      <mat-icon>{{ themeLanguageService.isLight() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+    @if (authService.isAuthenticated()) {
+      <button
+        mat-icon-button
+        class="icon-btn"
+        [attr.title]="'HEADER.LOGOUT' | translate"
+        [attr.aria-label]="'HEADER.LOGOUT' | translate"
+        (click)="logout()">
+        <mat-icon fontIcon="logout"></mat-icon>
+      </button>
+    }
+  </div>
+</header>

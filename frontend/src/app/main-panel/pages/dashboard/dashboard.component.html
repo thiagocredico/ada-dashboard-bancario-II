@@ -1,0 +1,108 @@
+<div class="dashboard-root">
+  <header class="dashboard-hero">
+    <h2>{{ 'DASHBOARD.WELCOME' | translate:{ name: displayName() } }}</h2>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <div class="muted">{{ 'DASHBOARD.SALDO_DISPONIVEL' | translate }}</div>
+        </div>
+        <div class="balance-row">
+          <div class="big">
+            @if (isBalanceVisible()) {
+              R$ {{ accountData()?.balance | number:'1.2-2' }}
+            } @else {
+              R$ *****
+            }
+          </div>
+          <button
+            type="button"
+            class="balance-visibility-btn"
+            (click)="toogleBalance()"
+            [attr.aria-label]="isBalanceVisible() ? ('DASHBOARD.HIDE_BALANCE' | translate) : ('DASHBOARD.SHOW_BALANCE' | translate)"
+            [attr.title]="isBalanceVisible() ? ('DASHBOARD.HIDE_BALANCE' | translate) : ('DASHBOARD.SHOW_BALANCE' | translate)"
+          >
+            <mat-icon aria-hidden="true">{{ isBalanceVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </div>
+      </div>
+       
+
+      <div class="hero-card muted-card">
+        <div class="hero-card-top">
+          <div class="muted">{{ 'DASHBOARD.INCOME' | translate }}</div>
+          <span class="hero-meta">{{ 'DASHBOARD.MONTH_SHORT' | translate }}</span>
+        </div>
+        <div class="big text-success">
+          R$ {{ totalIncome | number:'1.2-2' }}
+          <mat-icon class="trend up" aria-hidden="true">trending_up</mat-icon>
+        </div>
+      </div>
+
+      <div class="hero-card muted-card">
+        <div class="hero-card-top">
+          <div class="muted">{{ 'DASHBOARD.EXPENSES' | translate }}</div>
+          <span class="hero-meta">{{ 'DASHBOARD.MONTH_SHORT' | translate }}</span>
+        </div>
+        <div class="big text-danger">
+          -R$ {{ totalExpense | number:'1.2-2' }}
+          <mat-icon class="trend down" aria-hidden="true">trending_down</mat-icon>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="content card">
+    <div class="content-header">
+      <h3>{{ 'DASHBOARD.ULTIMAS_TRANSACOES' | translate}}</h3>
+      <div class="muted summary-text">{{ 'DASHBOARD.RECENT_SUMMARY' | translate }}</div>
+    </div>
+
+
+
+    <div class="transactions-table">
+      <table
+        matSort
+        [matSortActive]="sortState.active"
+        [matSortDirection]="sortState.direction"
+        matSortDisableClear
+        (matSortChange)="onSortChange($event)">
+        <thead>
+          <tr>
+            <th mat-sort-header="date" [sortActionDescription]="'DASHBOARD.SORT_DATE' | translate">{{ 'DASHBOARD.TABLE_DATE' | translate }}</th>
+            <th class="col-description" mat-sort-header="description" [sortActionDescription]="'DASHBOARD.SORT_DESCRIPTION' | translate">{{ 'DASHBOARD.TABLE_DESCRIPTION' | translate }}</th>
+            <th class="col-amount" mat-sort-header="amount" [sortActionDescription]="'DASHBOARD.SORT_VALUE' | translate">{{ 'DASHBOARD.TABLE_VALUE' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sortedFilteredTransactions; track $index) {
+            <tr>
+              <td>{{ item?.date | date: 'dd/MM/yyyy' }}</td>
+              <td class="col-description">{{ item.description }}</td>
+              <td
+                class="col-amount"
+                [class.text-success]="item.amount > 0"
+                [class.text-danger]="item.amount < 0">
+                {{ item.amount | number:'1.2-2' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @defer (on viewport) {
+    <app-credit-card-invoice></app-credit-card-invoice>
+  }
+  @placeholder {
+    <div class="loading-placeholder muted">
+      {{ 'DASHBOARD.INVOICE_SCROLL_HINT' | translate }}
+    </div>
+  }
+  @loading (minimum 2s) {
+    <div class="loading-placeholder muted">
+      {{ 'DASHBOARD.INVOICE_LOADING_HINT' | translate }}
+    </div>
+  }
+</div>

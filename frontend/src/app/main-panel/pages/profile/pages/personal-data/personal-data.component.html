@@ -1,0 +1,86 @@
+<form class="personal-data-form" [formGroup]="form" (ngSubmit)="save()">
+	<section class="card form-card">
+		<header class="section-header">
+			<h3>{{ 'PROFILE.PERSONAL.TITLE' | translate }}</h3>
+			<p class="muted">{{ 'PROFILE.PERSONAL.SUBTITLE' | translate }}</p>
+		</header>
+
+		<div class="field-grid">
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.FULL_NAME' | translate }}</span>
+				<input type="text" formControlName="fullName" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.CPF' | translate }}</span>
+				<input type="text" formControlName="cpf" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.EMAIL' | translate }}</span>
+				<input type="email" formControlName="email" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.PHONE' | translate }}</span>
+				<input type="text" formControlName="phone" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.BIRTH_DATE' | translate }}</span>
+				<input type="date" formControlName="birthDate" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.OCCUPATION' | translate }}</span>
+				<input type="text" formControlName="occupation" />
+			</label>
+
+			<label class="field full-row">
+				<span>{{ 'PROFILE.PERSONAL.MONTHLY_INCOME' | translate }}</span>
+				<input type="number" formControlName="monthlyIncome" />
+			</label>
+		</div>
+	</section>
+
+	<section class="card form-card" formGroupName="address">
+		<header class="section-header">
+			<h3>{{ 'PROFILE.PERSONAL.ADDRESS_TITLE' | translate }}</h3>
+			<p class="muted">{{ 'PROFILE.PERSONAL.ADDRESS_SUBTITLE' | translate }}</p>
+		</header>
+
+		<div class="field-grid">
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.ZIP_CODE' | translate }}</span>
+				<input type="text" formControlName="zipCode" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.STREET' | translate }}</span>
+				<input type="text" formControlName="street" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.NUMBER' | translate }}</span>
+				<input type="text" formControlName="number" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.CITY' | translate }}</span>
+				<input type="text" formControlName="city" />
+			</label>
+
+			<label class="field">
+				<span>{{ 'PROFILE.PERSONAL.STATE' | translate }}</span>
+				<input type="text" formControlName="state" />
+			</label>
+		</div>
+	</section>
+
+	<section class="actions-row">
+		<button type="submit" class="save-btn">{{ 'PROFILE.PERSONAL.SAVE' | translate }}</button>
+		@if (saved()) {
+			<span class="save-feedback">{{ 'PROFILE.PERSONAL.SAVE_SUCCESS' | translate }}</span>
+		}
+	</section>
+</form>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="36" viewBox="0 0 54 36">
+  <!-- Red and white stripes (13 stripes for 13 original states) -->
+  <rect width="54" height="2.769" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="2.769" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="5.538" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="8.307" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="11.076" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="13.845" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="16.614" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="19.383" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="22.152" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="24.921" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="27.690" fill="#BF0A30"/>
+  <rect width="54" height="2.769" y="30.459" fill="#FFFFFF"/>
+  <rect width="54" height="2.769" y="33.228" fill="#BF0A30"/>
+  <!-- Canton (blue background) -->
+  <rect width="21.6" height="20.16" fill="#002868"/>
+</svg>

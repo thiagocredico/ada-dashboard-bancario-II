@@ -1,0 +1,92 @@
+<section class="create-transaction-root">
+  <header>
+    <h2>{{ isEditMode() ? ('TRANSACTIONS.FORM.EDIT_TITLE' | translate) : ('TRANSACTIONS.FORM.NEW_TITLE' | translate) }}</h2>
+    <p class="muted">{{ 'TRANSACTIONS.FORM.SUBTITLE' | translate }}</p>
+  </header>
+
+  @if (isLoading()) {
+    <div class="form-status">{{ 'TRANSACTIONS.FORM.LOADING' | translate }}</div>
+  }
+  @if (errorMessage()) {
+    <div class="form-status error">{{ errorMessage() }}</div>
+  }
+
+  <form class="card create-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>{{ 'TRANSACTIONS.FORM.FIELD_DATE' | translate }}</mat-label>
+      <input matInput formControlName="date" [matDatepicker]="picker" />
+      <mat-hint>{{ 'TRANSACTIONS.FORM.DATE_HINT' | translate }}</mat-hint>
+      @if (this.form.get("date")?.errors?.["dateOutOfRange"]) {
+        <mat-error
+          >{{ 'TRANSACTIONS.FORM.DATE_BETWEEN' | translate }}
+          {{
+            this.form.get("date")?.errors?.["dateOutOfRange"]?.min
+              | date: "dd/MM/yyyy"
+          }}
+          e
+          {{
+            this.form.get("date")?.errors?.["dateOutOfRange"]?.max
+              | date: "dd/MM/yyyy"
+          }}</mat-error
+        >
+      }
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>{{ 'TRANSACTIONS.FORM.FIELD_DESCRIPTION' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'TRANSACTIONS.FORM.FIELD_DESCRIPTION_PLACEHOLDER' | translate"
+        formControlName="description"
+      />
+      @if (form.get("description")?.errors?.["required"]) {
+        <mat-error>{{ 'TRANSACTIONS.FORM.ERROR_DESCRIPTION_REQUIRED' | translate }}</mat-error>
+      }
+      @if (form.get("description")?.errors?.["minlength"]) {
+        <mat-error>{{ 'TRANSACTIONS.FORM.ERROR_DESCRIPTION_MIN' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>{{ 'TRANSACTIONS.FORM.FIELD_AMOUNT' | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="R$ 0,00"
+        formControlName="amount"
+        mask="separator.2"
+        thousandSeparator="."
+        decimalMarker=","
+        prefix="R$ "
+        [allowNegativeNumbers]="true"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>{{ 'TRANSACTIONS.FORM.FIELD_TYPE' | translate }}</mat-label>
+      <mat-select formControlName="type">
+        <mat-option [value]="null" selected>{{ 'TRANSACTIONS.FORM.OPTION_SELECT' | translate }}</mat-option>
+        <mat-option [value]="transactionTypesEnum.INCOME">{{ 'TRANSACTIONS.FORM.OPTION_INCOME' | translate }}</mat-option>
+        <mat-option [value]="transactionTypesEnum.EXPENSE">{{ 'TRANSACTIONS.FORM.OPTION_EXPENSE' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="actions">
+      <button
+        type="submit"
+        class="action-btn primary"
+        [disabled]="form.invalid || isLoading()"
+      >
+        {{ isEditMode() ? ('TRANSACTIONS.FORM.UPDATE' | translate) : ('TRANSACTIONS.FORM.SAVE' | translate) }}
+      </button>
+      <button
+        type="button"
+        class="action-btn secondary"
+        (click)="backToList()"
+      >
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+    </div>
+  </form>
+</section>

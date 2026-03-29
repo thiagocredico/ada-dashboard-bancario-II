@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+:host ::ng-deep .mat-mdc-dialog-title {
+  margin: 0;
+  color: var(--white-soft);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-mdc-dialog-content {
+  padding-top: 8px;
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+
+.label {
+  color: var(--muted-accent-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.value {
+  color: var(--white-soft);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.value.income {
+  color: var(--success-text);
+}
+
+.value.expense {
+  color: var(--trend-down);
+}
+
+:host ::ng-deep .mat-mdc-dialog-actions {
+  padding-top: 6px;
+}
+
+:host ::ng-deep .mat-mdc-dialog-actions .mdc-button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .receipt-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

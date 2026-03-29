@@ -1,0 +1,9 @@
+<h2 mat-dialog-title class="confirm-title">{{ 'TRANSACTIONS.CONFIRM_DELETE.TITLE' | translate }}</h2>
+<mat-dialog-content class="confirm-content">
+    {{ 'TRANSACTIONS.CONFIRM_DELETE.MESSAGE' | translate }}
+    <strong>{{ data.description }}</strong>?
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="cancel-btn" type="button" (click)="close(false)">{{ 'COMMON.CANCEL' | translate }}</button>
+    <button mat-flat-button class="delete-btn" type="button" (click)="confirmDelete()">{{ 'COMMON.DELETE' | translate }}</button>
+</mat-dialog-actions>

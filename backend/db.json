@@ -1,0 +1,158 @@
+{
+  "accounts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Admin",
+      "balance": 4000
+    }
+  ],
+  "transactions": [
+    {
+      "id": "a765",
+      "userId": 1,
+      "date": "2026-03-01T03:00:00.000Z",
+      "description": "Salário",
+      "amount": 3000,
+      "type": "income"
+    },
+    {
+      "id": "b122",
+      "userId": 1,
+      "date": "2026-03-02T14:20:00.000Z",
+      "description": "Supermercado",
+      "amount": -280,
+      "type": "expense"
+    },
+    {
+      "id": "d902",
+      "userId": 1,
+      "date": "2026-03-03T18:45:00.000Z",
+      "description": "Conta de Luz",
+      "amount": -140,
+      "type": "expense"
+    },
+    {
+      "id": "e013",
+      "userId": 1,
+      "date": "2026-03-04T09:30:00.000Z",
+      "description": "Uber",
+      "amount": -32.5,
+      "type": "expense"
+    },
+    {
+      "id": "f114",
+      "userId": 1,
+      "date": "2026-03-05T12:10:00.000Z",
+      "description": "Almoço",
+      "amount": -48.9,
+      "type": "expense"
+    },
+    {
+      "id": "g215",
+      "userId": 1,
+      "date": "2026-03-06T08:00:00.000Z",
+      "description": "Investimento Resgatado",
+      "amount": 650,
+      "type": "income"
+    },
+    {
+      "id": "h316",
+      "userId": 1,
+      "date": "2026-03-07T15:25:00.000Z",
+      "description": "Farmácia",
+      "amount": -76.4,
+      "type": "expense"
+    },
+    {
+      "id": "i417",
+      "userId": 1,
+      "date": "2026-03-08T11:50:00.000Z",
+      "description": "Restaurante",
+      "amount": -118,
+      "type": "expense"
+    },
+    {
+      "id": "j518",
+      "userId": 1,
+      "date": "2026-03-09T07:45:00.000Z",
+      "description": "Reembolso Trabalho",
+      "amount": 230,
+      "type": "income"
+    },
+    {
+      "id": "k619",
+      "userId": 1,
+      "date": "2026-03-10T16:40:00.000Z",
+      "description": "Internet",
+      "amount": -99.9,
+      "type": "expense"
+    },
+    {
+      "id": "l720",
+      "userId": 1,
+      "date": "2026-03-12T19:10:00.000Z",
+      "description": "Cinema",
+      "amount": -54,
+      "type": "expense"
+    },
+    {
+      "id": "m821",
+      "userId": 1,
+      "date": "2026-03-14T10:15:00.000Z",
+      "description": "Venda de Item",
+      "amount": 180,
+      "type": "income"
+    },
+    {
+      "id": "n922",
+      "userId": 1,
+      "date": "2026-03-16T13:35:00.000Z",
+      "description": "Academia",
+      "amount": -89.9,
+      "type": "expense"
+    },
+    {
+      "id": "0344",
+      "userId": 1,
+      "date": "2026-03-10T03:00:00.000Z",
+      "description": "Teste",
+      "amount": 200,
+      "type": "income"
+    },
+    {
+      "id": "1225",
+      "userId": 1,
+      "date": "2026-03-19",
+      "description": "teste",
+      "amount": 200,
+      "type": "income"
+    },
+    {
+      "id": "b136",
+      "userId": 1,
+      "date": "2026-03-29",
+      "description": "gasto",
+      "amount": -60.4,
+      "type": "expense"
+    },
+    {
+      "id": "1774817245922",
+      "userId": 1,
+      "date": "2026-03-29T20:47:25.922Z",
+      "description": "Transferência para Conta Poupança 5021 - ",
+      "amount": -118,
+      "type": "expense"
+    }
+  ],
+  "transfers": [],
+  "loans": [],
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@banco.com",
+      "password": "123456"
+    }
+  ]
+}

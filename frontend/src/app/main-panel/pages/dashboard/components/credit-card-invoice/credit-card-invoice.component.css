@@ -1,0 +1,110 @@
+#invoice-card {
+    margin-top: 6px;
+    border: 1px solid var(--secondary-border-24);
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 90% -20%, rgba(91, 116, 255, 0.22), transparent 45%),
+        linear-gradient(160deg, var(--surface), rgba(34, 45, 91, 0.9));
+    box-shadow: 0 18px 36px rgba(4, 10, 42, 0.35);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#invoice-card h3 {
+    margin: 0;
+    color: var(--white-soft);
+    font-size: 1.55rem;
+    line-height: 1.2;
+}
+
+#invoice-card p {
+    margin: -8px 0 0;
+    color: var(--muted-accent-2);
+    font-weight: 500;
+}
+
+#invoice-card h4 {
+    margin: 0;
+    color: var(--white-soft);
+    font-size: 1.05rem;
+}
+
+#invoice-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#invoice-card li {
+    border: 1px solid var(--border);
+    background: var(--surface-75);
+    border-radius: 10px;
+    padding: 11px 12px;
+}
+
+.purchase-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.purchase-description {
+    color: var(--white-soft);
+    font-weight: 600;
+}
+
+.purchase-amount {
+    color: var(--trend-down);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#invoice-card button {
+    align-self: flex-start;
+    margin-top: 2px;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 700;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--primary), var(--transfer-grad-end));
+    box-shadow: 0 10px 18px rgba(64, 89, 223, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+#invoice-card button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(64, 89, 223, 0.4);
+}
+
+#invoice-card button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    #invoice-card {
+        padding: 16px;
+    }
+
+    #invoice-card h3 {
+        font-size: 1.35rem;
+    }
+
+    .purchase-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #invoice-card button {
+        width: 100%;
+        justify-content: center;
+    }
+}

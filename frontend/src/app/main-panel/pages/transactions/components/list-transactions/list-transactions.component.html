@@ -1,0 +1,102 @@
+<section class="transactions-root">
+  <header class="top-row">
+    <div>
+      <h2 class="dashboard-title">{{ 'TRANSACTIONS.TITLE' | translate }}</h2>
+      <p class="muted">{{ 'TRANSACTIONS.SUBTITLE' | translate }}</p>
+    </div>
+    <button class="action-btn" (click)="openCreateTransactionDialog()">
+      {{ 'TRANSACTIONS.NEW_TRANSACTION' | translate }}
+    </button>
+  </header>
+
+  <div class="summary-grid">
+    <article class="card summary-card">
+      <div class="muted">{{ 'TRANSACTIONS.AVAILABLE_BALANCE' | translate }}</div>
+      <div
+        class="summary-value"
+        [class.text-success]="totalIncome >= 0"
+        [class.text-danger]="totalIncome < 0">
+        {{ totalIncome | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+      </div>
+    </article>
+
+    <article class="card summary-card">
+      <div class="muted">{{ 'TRANSACTIONS.TOTAL_EXPENSES' | translate }}</div>
+      <div class="summary-value text-danger">
+        -{{ totalExpense | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+      </div>
+    </article>
+  </div>
+
+  <section class="card filter-card">
+    <input
+      type="text"
+      [placeholder]="'TRANSACTIONS.SEARCH_PLACEHOLDER' | translate"
+      [(ngModel)]="searchTerm"
+    />
+    <button class="ghost-btn" type="button">{{ 'TRANSACTIONS.FILTERS' | translate }}</button>
+  </section>
+
+  <section class="card table-card">
+    @if (isLoading()) {
+      <div class="table-state">{{ 'TRANSACTIONS.LOADING' | translate }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="table-state error">{{ errorMessage() }}</div>
+    }
+    <table
+      matSort
+      [matSortActive]="sortState.active"
+      [matSortDirection]="sortState.direction"
+      matSortDisableClear
+      (matSortChange)="onSortChange($event)">
+      <thead>
+        <tr>
+          <th mat-sort-header="date" [sortActionDescription]="'TRANSACTIONS.SORT_DATE' | translate">{{ 'TRANSACTIONS.TABLE_DATE' | translate }}</th>
+          <th class="col-description" mat-sort-header="description" [sortActionDescription]="'TRANSACTIONS.SORT_DESCRIPTION' | translate">{{ 'TRANSACTIONS.TABLE_DESCRIPTION' | translate }}</th>
+          <th mat-sort-header="type" [sortActionDescription]="'TRANSACTIONS.SORT_CATEGORY' | translate">{{ 'TRANSACTIONS.TABLE_CATEGORY' | translate }}</th>
+          <th mat-sort-header="amount" [sortActionDescription]="'TRANSACTIONS.SORT_VALUE' | translate" style="text-align: right">{{ 'TRANSACTIONS.TABLE_VALUE' | translate }}</th>
+          <th style="text-align: right">{{ 'TRANSACTIONS.TABLE_RECEIPT' | translate }}</th>
+          <th style="text-align: right">{{ 'TRANSACTIONS.TABLE_ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of sortedFilteredTransactions; track item.id) {
+          <tr>
+            <td>{{ item.date | date: "dd/MM/yyyy" }}</td>
+            <td class="col-description">{{ item.description }}</td>
+            <td>
+              <span class="badge" [class.income]="item.amount > 0" [class.expense]="item.amount < 0">
+                {{ item.amount > 0 ? ('TRANSACTIONS.TYPE_INCOME' | translate) : ('TRANSACTIONS.TYPE_EXPENSE' | translate) }}
+              </span>
+            </td>
+            <td
+              style="text-align: right"
+              [class.text-success]="item.amount > 0"
+              [class.text-danger]="item.amount < 0"
+            >
+              {{ item.amount > 0 ? "+" : "-" }}{{ (item.amount > 0 ? item.amount : -item.amount) | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+            </td>
+            <td class="receipt-col">
+              <div class="receipt-actions">
+                <button class="table-btn" type="button" (click)="onViewReceipt(item)">
+                  {{ 'TRANSACTIONS.VIEW' | translate }}
+                </button>
+              </div>
+            </td>
+            <td class="actions-col">
+              <div class="row-actions">
+                <button class="table-btn icon-btn edit" type="button" [attr.aria-label]="'TRANSACTIONS.EDIT' | translate" [attr.title]="'TRANSACTIONS.EDIT' | translate" (click)="onEdit(item.id)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="table-btn icon-btn remove" type="button" [attr.aria-label]="'TRANSACTIONS.DELETE' | translate" [attr.title]="'TRANSACTIONS.DELETE' | translate" (click)="onDelete(item.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</section>

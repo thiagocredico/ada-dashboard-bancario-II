@@ -1,0 +1,50 @@
+<section class="transfer-root">
+  <header>
+    <h2>{{ 'TRANSFER.TITLE' | translate }}</h2>
+    <p class="muted">{{ 'TRANSFER.SUBTITLE' | translate }}</p>
+  </header>
+
+  <article class="balance-card">
+    <div>{{ 'TRANSFER.AVAILABLE_BALANCE' | translate }}</div>
+    <div class="balance-value">
+      {{ (accountData()?.balance || 0) | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+    </div>
+  </article>
+
+  <form class="card transfer-form" (ngSubmit)="submit()" [formGroup]="form">
+    <div>
+      <label class="form-label">{{ 'TRANSFER.DESTINATION_ACCOUNT' | translate }}</label>
+      <select formControlName="destinationAccount">
+        <option value="" disabled>{{ 'TRANSFER.SELECT_ACCOUNT' | translate }}</option>
+        @for (account of destinationAccounts; track account) {
+          <option [value]="account">{{ account }}</option>
+        }
+      </select>
+      <small class="form-help">{{ 'TRANSFER.DESTINATION_HELP' | translate }}</small>
+    </div>
+
+    <div>
+      <label class="form-label">{{ 'TRANSFER.AMOUNT' | translate }}</label>
+      <input type="number" formControlName="amount" placeholder="0,00" />
+      <small class="form-help">{{ 'TRANSFER.AMOUNT_HELP' | translate }}</small>
+    </div>
+
+    <div>
+      <label class="form-label">{{ 'TRANSFER.DESCRIPTION' | translate }}</label>
+      <input formControlName="description" [placeholder]="'TRANSFER.DESCRIPTION_PLACEHOLDER' | translate" />
+    </div>
+
+    <button class="submit-btn" type="submit" [disabled]="isTransfering() || form.invalid">
+      {{ isTransfering() ? ('TRANSFER.SUBMITTING' | translate) : ('TRANSFER.SUBMIT' | translate) }}
+    </button>
+
+    <div class="status">
+      @if (error) {
+        <div class="error">{{ error }}</div>
+      }
+      @if (success) {
+        <div class="success">{{ 'TRANSFER.SUCCESS' | translate }}</div>
+      }
+    </div>
+  </form>
+</section>

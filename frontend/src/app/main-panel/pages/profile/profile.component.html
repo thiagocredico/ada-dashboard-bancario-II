@@ -1,0 +1,15 @@
+<section class="profile-page">
+    <header class="profile-header">
+        <h2>{{ 'PROFILE.TITLE' | translate }}</h2>
+        <p class="muted">{{ 'PROFILE.SUBTITLE' | translate }}</p>
+    </header>
+
+    <nav class="profile-nav card">
+        <a routerLink="dados" routerLinkActive="active" class="profile-tab">{{ 'PROFILE.TAB_PERSONAL' | translate }}</a>
+        <a routerLink="seguranca" routerLinkActive="active" class="profile-tab">{{ 'PROFILE.TAB_SECURITY' | translate }}</a>
+    </nav>
+
+    <section class="profile-content">
+        <router-outlet></router-outlet>
+    </section>
+</section>
